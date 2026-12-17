@@ -5018,8 +5018,7 @@
             "seasonId": 2026,
             "statSourceId": 1,
             "statSplitTypeId": 1,
-            "stats": {},
-            "variance": {}
+            "stats": {}
           },
           {
             "appliedAverage": 0,
@@ -5095,8 +5094,7 @@
             "seasonId": 2026,
             "statSourceId": 1,
             "statSplitTypeId": 0,
-            "stats": {},
-            "variance": {}
+            "stats": {}
           }
         ],
         "universeId": 2
@@ -6991,8 +6989,7 @@
             "seasonId": 2026,
             "statSourceId": 1,
             "statSplitTypeId": 1,
-            "stats": {},
-            "variance": {}
+            "stats": {}
           },
           {
             "appliedAverage": 18.08125,
@@ -7206,8 +7203,7 @@
             "seasonId": 2026,
             "statSourceId": 1,
             "statSplitTypeId": 2,
-            "stats": {},
-            "variance": {}
+            "stats": {}
           },
           {
             "appliedAverage": 0,
@@ -7221,8 +7217,7 @@
             "seasonId": 2026,
             "statSourceId": 1,
             "statSplitTypeId": 0,
-            "stats": {},
-            "variance": {}
+            "stats": {}
           }
         ],
         "universeId": 1
@@ -11089,8 +11084,7 @@
             "seasonId": 2026,
             "statSourceId": 1,
             "statSplitTypeId": 1,
-            "stats": {},
-            "variance": {}
+            "stats": {}
           },
           {
             "appliedAverage": 0,
@@ -11172,8 +11166,7 @@
             "seasonId": 2026,
             "statSourceId": 1,
             "statSplitTypeId": 0,
-            "stats": {},
-            "variance": {}
+            "stats": {}
           }
         ],
         "universeId": 2
@@ -13053,8 +13046,7 @@
             "seasonId": 2026,
             "statSourceId": 1,
             "statSplitTypeId": 1,
-            "stats": {},
-            "variance": {}
+            "stats": {}
           },
           {
             "appliedAverage": 1.3133333333333335,
@@ -13241,8 +13233,7 @@
             "seasonId": 2026,
             "statSourceId": 1,
             "statSplitTypeId": 0,
-            "stats": {},
-            "variance": {}
+            "stats": {}
           }
         ],
         "universeId": 1
@@ -13392,8 +13383,7 @@
             "seasonId": 2026,
             "statSourceId": 1,
             "statSplitTypeId": 1,
-            "stats": {},
-            "variance": {}
+            "stats": {}
           },
           {
             "appliedAverage": 1.4235294117647062,
@@ -13544,8 +13534,7 @@
             "seasonId": 2026,
             "statSourceId": 1,
             "statSplitTypeId": 2,
-            "stats": {},
-            "variance": {}
+            "stats": {}
           },
           {
             "appliedAverage": 0,
@@ -13559,8 +13548,7 @@
             "seasonId": 2026,
             "statSourceId": 1,
             "statSplitTypeId": 0,
-            "stats": {},
-            "variance": {}
+            "stats": {}
           }
         ],
         "universeId": 1
@@ -13923,8 +13911,7 @@
             "seasonId": 2026,
             "statSourceId": 1,
             "statSplitTypeId": 1,
-            "stats": {},
-            "variance": {}
+            "stats": {}
           },
           {
             "appliedAverage": 0,
@@ -13999,8 +13986,7 @@
             "seasonId": 2026,
             "statSourceId": 1,
             "statSplitTypeId": 2,
-            "stats": {},
-            "variance": {}
+            "stats": {}
           },
           {
             "appliedAverage": 0,
@@ -14014,8 +14000,7 @@
             "seasonId": 2026,
             "statSourceId": 1,
             "statSplitTypeId": 0,
-            "stats": {},
-            "variance": {}
+            "stats": {}
           }
         ],
         "universeId": 1
@@ -15281,8 +15266,7 @@
             "seasonId": 2026,
             "statSourceId": 1,
             "statSplitTypeId": 1,
-            "stats": {},
-            "variance": {}
+            "stats": {}
           },
           {
             "appliedAverage": 0,
@@ -15309,8 +15293,7 @@
             "seasonId": 2026,
             "statSourceId": 1,
             "statSplitTypeId": 0,
-            "stats": {},
-            "variance": {}
+            "stats": {}
           }
         ],
         "universeId": 1
@@ -19514,7 +19497,8 @@
             "seasonId": 2026,
             "statSourceId": 1,
             "statSplitTypeId": 1,
-            "stats": {}
+            "stats": {},
+            "variance": {}
           },
           {
             "appliedAverage": 2.988235294117647,
@@ -19666,8 +19650,7 @@
             "seasonId": 2026,
             "statSourceId": 1,
             "statSplitTypeId": 2,
-            "stats": {},
-            "variance": {}
+            "stats": {}
           },
           {
             "appliedAverage": 0,
@@ -19681,8 +19664,7 @@
             "seasonId": 2026,
             "statSourceId": 1,
             "statSplitTypeId": 0,
-            "stats": {},
-            "variance": {}
+            "stats": {}
           }
         ],
         "universeId": 2
@@ -24840,7 +24822,8 @@
             "seasonId": 2026,
             "statSourceId": 1,
             "statSplitTypeId": 1,
-            "stats": {}
+            "stats": {},
+            "variance": {}
           },
           {
             "appliedAverage": -0.10000000000000002,
@@ -24990,7 +24973,8 @@
             "seasonId": 2026,
             "statSourceId": 1,
             "statSplitTypeId": 0,
-            "stats": {}
+            "stats": {},
+            "variance": {}
           }
         ],
         "universeId": 1
@@ -31000,8 +30984,7 @@
             "seasonId": 2026,
             "statSourceId": 1,
             "statSplitTypeId": 1,
-            "stats": {},
-            "variance": {}
+            "stats": {}
           },
           {
             "appliedAverage": 0,
@@ -31032,8 +31015,7 @@
             "seasonId": 2026,
             "statSourceId": 1,
             "statSplitTypeId": 0,
-            "stats": {},
-            "variance": {}
+            "stats": {}
           }
         ],
         "universeId": 0
@@ -31953,8 +31935,7 @@
             "seasonId": 2026,
             "statSourceId": 1,
             "statSplitTypeId": 1,
-            "stats": {},
-            "variance": {}
+            "stats": {}
           },
           {
             "appliedAverage": 2.2615384615384615,
@@ -32105,8 +32086,7 @@
             "seasonId": 2026,
             "statSourceId": 1,
             "statSplitTypeId": 2,
-            "stats": {},
-            "variance": {}
+            "stats": {}
           },
           {
             "appliedAverage": 0,
@@ -32120,8 +32100,7 @@
             "seasonId": 2026,
             "statSourceId": 1,
             "statSplitTypeId": 0,
-            "stats": {},
-            "variance": {}
+            "stats": {}
           }
         ],
         "universeId": 2
@@ -35386,8 +35365,7 @@
             "seasonId": 2026,
             "statSourceId": 1,
             "statSplitTypeId": 1,
-            "stats": {},
-            "variance": {}
+            "stats": {}
           },
           {
             "appliedAverage": 5.05,
@@ -35527,8 +35505,7 @@
             "seasonId": 2026,
             "statSourceId": 1,
             "statSplitTypeId": 0,
-            "stats": {},
-            "variance": {}
+            "stats": {}
           }
         ],
         "universeId": 2
@@ -35639,8 +35616,7 @@
             "seasonId": 2026,
             "statSourceId": 1,
             "statSplitTypeId": 1,
-            "stats": {},
-            "variance": {}
+            "stats": {}
           },
           {
             "appliedAverage": 3.3125,
@@ -35733,8 +35709,7 @@
             "seasonId": 2026,
             "statSourceId": 1,
             "statSplitTypeId": 0,
-            "stats": {},
-            "variance": {}
+            "stats": {}
           }
         ],
         "universeId": 0
@@ -37641,7 +37616,8 @@
             "seasonId": 2026,
             "statSourceId": 1,
             "statSplitTypeId": 1,
-            "stats": {}
+            "stats": {},
+            "variance": {}
           },
           {
             "appliedAverage": 0.36,
@@ -37712,7 +37688,8 @@
             "seasonId": 2026,
             "statSourceId": 1,
             "statSplitTypeId": 0,
-            "stats": {}
+            "stats": {},
+            "variance": {}
           }
         ],
         "universeId": 0
@@ -37911,7 +37888,8 @@
             "seasonId": 2026,
             "statSourceId": 1,
             "statSplitTypeId": 1,
-            "stats": {}
+            "stats": {},
+            "variance": {}
           },
           {
             "appliedAverage": 0.16923076923076924,
@@ -37997,7 +37975,8 @@
             "seasonId": 2026,
             "statSourceId": 1,
             "statSplitTypeId": 0,
-            "stats": {}
+            "stats": {},
+            "variance": {}
           }
         ],
         "universeId": 0
@@ -40796,8 +40775,7 @@
             "seasonId": 2026,
             "statSourceId": 1,
             "statSplitTypeId": 1,
-            "stats": {},
-            "variance": {}
+            "stats": {}
           },
           {
             "appliedAverage": 0.86,
@@ -40985,8 +40963,7 @@
             "seasonId": 2026,
             "statSourceId": 1,
             "statSplitTypeId": 0,
-            "stats": {},
-            "variance": {}
+            "stats": {}
           }
         ],
         "universeId": 2
@@ -41309,8 +41286,7 @@
             "seasonId": 2026,
             "statSourceId": 1,
             "statSplitTypeId": 1,
-            "stats": {},
-            "variance": {}
+            "stats": {}
           },
           {
             "appliedAverage": 2.75,
@@ -41392,8 +41368,7 @@
             "seasonId": 2026,
             "statSourceId": 1,
             "statSplitTypeId": 0,
-            "stats": {},
-            "variance": {}
+            "stats": {}
           }
         ],
         "universeId": 0
@@ -45842,8 +45817,7 @@
             "seasonId": 2026,
             "statSourceId": 1,
             "statSplitTypeId": 1,
-            "stats": {},
-            "variance": {}
+            "stats": {}
           },
           {
             "appliedAverage": 0,
@@ -45967,8 +45941,7 @@
             "seasonId": 2026,
             "statSourceId": 1,
             "statSplitTypeId": 0,
-            "stats": {},
-            "variance": {}
+            "stats": {}
           }
         ],
         "universeId": 2
@@ -204076,7 +204049,7 @@
                   "injured": false,
                   "injuryStatus": "QUESTIONABLE",
                   "lastName": "Gibbs",
-                  "lastNewsDate": 1797455503000,
+                  "lastNewsDate": 1797534306000,
                   "lastVideoDate": 1796588814000,
                   "proTeamId": 8,
                   "rankings": {
@@ -211010,8 +210983,7 @@
                       "seasonId": 2026,
                       "statSourceId": 1,
                       "statSplitTypeId": 1,
-                      "stats": {},
-                      "variance": {}
+                      "stats": {}
                     }
                   ],
                   "universeId": 2
@@ -263512,7 +263484,7 @@
                   "injured": false,
                   "injuryStatus": "ACTIVE",
                   "lastName": "Swift",
-                  "lastNewsDate": 1797382849000,
+                  "lastNewsDate": 1797536180000,
                   "lastVideoDate": 1797522877000,
                   "proTeamId": 3,
                   "rankings": {
@@ -306540,8 +306512,7 @@
                       "seasonId": 2026,
                       "statSourceId": 1,
                       "statSplitTypeId": 1,
-                      "stats": {},
-                      "variance": {}
+                      "stats": {}
                     }
                   ],
                   "universeId": 1
@@ -376741,7 +376712,8 @@
                       "seasonId": 2026,
                       "statSourceId": 1,
                       "statSplitTypeId": 1,
-                      "stats": {}
+                      "stats": {},
+                      "variance": {}
                     }
                   ],
                   "universeId": 2
@@ -384081,8 +384053,7 @@
                       "seasonId": 2026,
                       "statSourceId": 1,
                       "statSplitTypeId": 1,
-                      "stats": {},
-                      "variance": {}
+                      "stats": {}
                     }
                   ],
                   "universeId": 1
@@ -427439,7 +427410,7 @@
                   "injured": false,
                   "injuryStatus": "QUESTIONABLE",
                   "lastName": "Pollard",
-                  "lastNewsDate": 1797455862000,
+                  "lastNewsDate": 1797536384000,
                   "lastVideoDate": 1795102966000,
                   "proTeamId": 10,
                   "rankings": {
@@ -433158,8 +433129,7 @@
                       "seasonId": 2026,
                       "statSourceId": 1,
                       "statSplitTypeId": 1,
-                      "stats": {},
-                      "variance": {}
+                      "stats": {}
                     }
                   ],
                   "universeId": 1
@@ -548151,7 +548121,7 @@
                 "injuryStatus": "ACTIVE",
                 "jersey": "4",
                 "lastName": "Swift",
-                "lastNewsDate": 1797382849000,
+                "lastNewsDate": 1797536180000,
                 "lastVideoDate": 1797522877000,
                 "outlooks": {
                   "outlooksByWeek": {
@@ -579428,7 +579398,7 @@
                 "injuryStatus": "QUESTIONABLE",
                 "jersey": "20",
                 "lastName": "Pollard",
-                "lastNewsDate": 1797455862000,
+                "lastNewsDate": 1797536384000,
                 "lastVideoDate": 1795102966000,
                 "outlooks": {
                   "outlooksByWeek": {
@@ -586792,8 +586762,7 @@
                     "seasonId": 2026,
                     "statSourceId": 1,
                     "statSplitTypeId": 1,
-                    "stats": {},
-                    "variance": {}
+                    "stats": {}
                   },
                   {
                     "appliedAverage": 16.52769230769231,
@@ -587074,8 +587043,7 @@
                     "seasonId": 2026,
                     "statSourceId": 1,
                     "statSplitTypeId": 2,
-                    "stats": {},
-                    "variance": {}
+                    "stats": {}
                   },
                   {
                     "appliedAverage": 0,
@@ -587089,8 +587057,7 @@
                     "seasonId": 2026,
                     "statSourceId": 1,
                     "statSplitTypeId": 0,
-                    "stats": {},
-                    "variance": {}
+                    "stats": {}
                   }
                 ],
                 "universeId": 1
@@ -607460,7 +607427,8 @@
                     "seasonId": 2026,
                     "statSourceId": 1,
                     "statSplitTypeId": 1,
-                    "stats": {}
+                    "stats": {},
+                    "variance": {}
                   },
                   {
                     "appliedAverage": 12.65,
@@ -607746,7 +607714,8 @@
                     "seasonId": 2026,
                     "statSourceId": 1,
                     "statSplitTypeId": 2,
-                    "stats": {}
+                    "stats": {},
+                    "variance": {}
                   },
                   {
                     "appliedAverage": 0,
@@ -607760,7 +607729,8 @@
                     "seasonId": 2026,
                     "statSourceId": 1,
                     "statSplitTypeId": 0,
-                    "stats": {}
+                    "stats": {},
+                    "variance": {}
                   }
                 ],
                 "universeId": 2
@@ -617226,8 +617196,7 @@
                     "seasonId": 2026,
                     "statSourceId": 1,
                     "statSplitTypeId": 1,
-                    "stats": {},
-                    "variance": {}
+                    "stats": {}
                   },
                   {
                     "appliedAverage": 11.100000000000001,
@@ -617471,8 +617440,7 @@
                     "seasonId": 2026,
                     "statSourceId": 1,
                     "statSplitTypeId": 2,
-                    "stats": {},
-                    "variance": {}
+                    "stats": {}
                   },
                   {
                     "appliedAverage": 0,
@@ -617486,8 +617454,7 @@
                     "seasonId": 2026,
                     "statSourceId": 1,
                     "statSplitTypeId": 0,
-                    "stats": {},
-                    "variance": {}
+                    "stats": {}
                   }
                 ],
                 "universeId": 1
@@ -691447,7 +691414,7 @@
                 "injuryStatus": "QUESTIONABLE",
                 "jersey": "0",
                 "lastName": "Gibbs",
-                "lastNewsDate": 1797455503000,
+                "lastNewsDate": 1797534306000,
                 "lastVideoDate": 1796588814000,
                 "outlooks": {
                   "outlooksByWeek": {
@@ -700492,8 +700459,7 @@
                     "seasonId": 2026,
                     "statSourceId": 1,
                     "statSplitTypeId": 1,
-                    "stats": {},
-                    "variance": {}
+                    "stats": {}
                   },
                   {
                     "appliedAverage": 18.69125,
@@ -700769,8 +700735,7 @@
                     "seasonId": 2026,
                     "statSourceId": 1,
                     "statSplitTypeId": 2,
-                    "stats": {},
-                    "variance": {}
+                    "stats": {}
                   },
                   {
                     "appliedAverage": 0,
@@ -700784,8 +700749,7 @@
                     "seasonId": 2026,
                     "statSourceId": 1,
                     "statSplitTypeId": 0,
-                    "stats": {},
-                    "variance": {}
+                    "stats": {}
                   }
                 ],
                 "universeId": 2
@@ -857768,8 +857732,7 @@
                     "seasonId": 2026,
                     "statSourceId": 1,
                     "statSplitTypeId": 1,
-                    "stats": {},
-                    "variance": {}
+                    "stats": {}
                   },
                   {
                     "appliedAverage": 20.67411764705882,
@@ -858051,8 +858014,7 @@
                     "seasonId": 2026,
                     "statSourceId": 1,
                     "statSplitTypeId": 2,
-                    "stats": {},
-                    "variance": {}
+                    "stats": {}
                   },
                   {
                     "appliedAverage": 0,
@@ -858066,8 +858028,7 @@
                     "seasonId": 2026,
                     "statSourceId": 1,
                     "statSplitTypeId": 0,
-                    "stats": {},
-                    "variance": {}
+                    "stats": {}
                   }
                 ],
                 "universeId": 1

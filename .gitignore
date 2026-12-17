@@ -11,4 +11,5 @@ work/*
 espn-cookie.txt
 *.tsbuildinfo
 data/raw/*.json
+data/boxscores/
 !data/raw/.gitkeep

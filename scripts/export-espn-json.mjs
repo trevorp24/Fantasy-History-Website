@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import { backfill } from "./weekly-boxscores.mjs";
 
 const projectRoot = process.cwd();
 const season = Number(process.argv.find((arg) => arg.startsWith("--season="))?.split("=")[1] ?? 2026);
@@ -62,6 +63,11 @@ const activityFilter = {
   }
 };
 
+const boxes = data => backfill(data, {leagueId,season,cookie:`SWID=${swid}; espn_s2=${espnS2}`});
+if (process.argv.includes("--boxes-only")) {
+  await boxes(JSON.parse(fs.readFileSync(outputFile,"utf8").replace(/^\uFEFF/,"")));
+  process.exit(0);
+}
 console.log(`Downloading Moggate ${season} JSON...`);
 const response = await fetch(leagueUrl, {
   headers: {
@@ -106,3 +112,4 @@ fs.writeFileSync(activityFile, JSON.stringify(activityData, null, 2));
 console.log(`Saved ${activityFile}`);
 fs.writeFileSync(activitySnapshotFile, JSON.stringify(activityData, null, 2));
 console.log(`Saved weekly activity snapshot ${activitySnapshotFile}`);
+await boxes(data);
