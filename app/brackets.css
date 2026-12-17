@@ -1,0 +1,25 @@
+.weekly-recap-grid { display: grid; gap: 10px; grid-template-columns: repeat(2,minmax(0,1fr)); margin-top: 14px; }
+.weekly-recap-grid span { border-top: 1px solid var(--line); display: grid; gap: 5px; padding-top: 12px; }
+.weekly-recap-grid small, .weekly-recap-grid em { color: var(--muted); font-size: 12px; font-style: normal; }
+.weekly-recap-grid b { color: var(--ink); font-size: 28px; line-height: 1; }
+.weekly-recap-grid strong { font-size: 15px; }
+@media(max-width: 600px) { .weekly-recap-grid { grid-template-columns: 1fr; } }
+.playoffs { margin: 20px 0; }
+.bracket { margin-bottom: 26px; }
+.bracket h2 { border-left: 4px solid var(--green); padding-left: 10px; }
+.bracket + .bracket h2 { border-color: var(--red); }
+.bracket-rounds { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 18px; }
+.bracket-rounds section { display: flex; flex-direction: column; gap: 10px; }
+.bracket-rounds h3 { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; margin: 0; font-size: 15px; }
+.bracket small, .bracket-wait { display: block; color: var(--muted); font-size: 13px; font-weight: 400; }
+.bracket-games { display: flex; flex: 1; flex-direction: column; justify-content: space-around; gap: 12px; }
+.bracket-pair, .bracket-wait { border: 1px solid var(--line); background: var(--panel); border-radius: 8px; }
+.bracket-wait { padding: 20px; text-align: center; border-style: dashed; }
+.bracket-side { display: grid; grid-template-columns: 24px minmax(0,1fr) auto; align-items: center; gap: 8px; padding: 10px; font-size: 14px; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.bracket-side + .bracket-side { border-top: 1px solid var(--line); }
+.bracket-side b { color: var(--muted); text-align: center; }
+.bracket-side.advanced { color: var(--green); }
+.home-summary { grid-template-columns: minmax(0,1fr) minmax(0,2fr); }
+@media(max-width: 980px) {
+  .bracket-rounds, .grid.home-summary { grid-template-columns: minmax(0,1fr); }
+}

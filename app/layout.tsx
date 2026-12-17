@@ -44,11 +44,14 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   const lastUpdated = lastUpdatedLabel();
   const managerById = new Map(data.managers.map((manager) => [manager.id, manager.displayName]));
   const championBanners = data.seasons
-    .filter((season) => season.status === "complete")
+    .filter((season) => season.year === 2026 || season.status === "complete")
     .sort((a, b) => a.year - b.year)
     .flatMap((season) => {
-      const winner = season.teams.find((team) => team.finalPlacement === 1);
-      return winner ? [{ season: season.year, winner }] : [];
+      const final = season.matchups.find(game => game.week === 17 && game.playoffTier === "WINNERS_BRACKET");
+      const winner = season.teams.find(team => season.year === 2026
+        ? team.managerId === final?.winnerManagerId
+        : team.finalPlacement === 1);
+      return winner || season.year === 2026 ? [{ season: season.year, winner }] : [];
     });
 
   return (
@@ -86,7 +89,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           </aside>
           <main>
             {championBanners.length > 0 && (
-              <section className="champion-banners" aria-label="Previous winners">
+              <section className="champion-banners" aria-label="Championship banners">
                 {championBanners.map(({ season, winner }, index) => (
                   <div
                     className={`champion-banner ${index === championBanners.length - 1 ? "latest" : ""}`}
@@ -95,8 +98,10 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
                   >
                     <span>Chudgate</span>
                     <span className="banner-year">{season}</span>
-                    <strong>{managerById.get(winner.managerId) ?? "Owner unavailable"}</strong>
-                    <small>{winner.wins}-{winner.losses}{winner.ties ? `-${winner.ties}` : ""}</small>
+                    {winner && <>
+                      <strong>{managerById.get(winner.managerId) ?? "Owner unavailable"}</strong>
+                      <small>{winner.wins}-{winner.losses}{winner.ties ? `-${winner.ties}` : ""}</small>
+                    </>}
                   </div>
                 ))}
               </section>

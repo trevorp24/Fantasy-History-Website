@@ -1,11 +1,11 @@
 import Link from "next/link";
-import { DraftCountdown } from "@/app/components/DraftCountdown";
-import { scheduleWeek } from "@/lib/stats/schedule-week.mjs";
+import { playoffBrackets } from "@/lib/stats/playoff-brackets.mjs";
+import "./brackets.css";
 import { loadLeagueData, formatPoints } from "@/lib/data/loadLeague";
 
 export default function HomePage() {
   const data = loadLeagueData();
-  const completedSeasons = data.seasons.filter((season) => season.status === "complete");
+  const completedSeasons = data.seasons.filter((season) => season.year < 2026 && season.status === "complete");
   const previousSeason = [...completedSeasons].sort((a, b) => b.year - a.year)[0];
   const previousWinner = previousSeason?.teams.find((team) => team.finalPlacement === 1);
   const previousLoser = previousSeason
@@ -16,10 +16,7 @@ export default function HomePage() {
   const upcomingSeason = data.seasons.find((season) => season.year === 2026);
   const managerById = new Map(data.managers.map((manager) => [manager.id, manager]));
   const teamById = new Map(upcomingSeason?.teams.map((team) => [team.teamId, team]) ?? []);
-  const currentWeek = scheduleWeek(upcomingSeason);
-  const weeklyMatchups = upcomingSeason?.matchups
-    .filter((matchup) => matchup.week === currentWeek && matchup.homeTeamId && matchup.awayTeamId)
-    .sort((a, b) => (a.id).localeCompare(b.id)) ?? [];
+
   const recapWeek = upcomingSeason ? Math.max(0, ...upcomingSeason.matchups.filter((matchup) =>
     matchup.completed || matchup.homeProjectedScore !== undefined || matchup.awayProjectedScore !== undefined
   ).map((matchup) => matchup.week)) : 0;
@@ -62,28 +59,15 @@ export default function HomePage() {
   const closestMatchup = [...recapMatchups].sort((a, b) => a.margin - b.margin)[0];
   const managerLabel = (managerId?: string, fallback = "Owner unavailable") => managerId ? managerById.get(managerId)?.displayName ?? fallback : fallback;
   const matchupLabel = (row?: typeof biggestEdge) => row ? `${managerLabel(row.home?.managerId, "Home")} ${formatPoints(row.homeScore)} - ${formatPoints(row.awayScore)} ${managerLabel(row.away?.managerId, "Away")}` : "No matchup yet";
-  const rivalryRecord = (homeManagerId?: string, awayManagerId?: string) => {
-    if (!homeManagerId || !awayManagerId) return "No history";
-    const record = data.headToHead.find((item) =>
-      (item.managerAId === homeManagerId && item.managerBId === awayManagerId) ||
-      (item.managerAId === awayManagerId && item.managerBId === homeManagerId)
-    );
-    if (!record) return "0-0";
-    return record.managerAId === homeManagerId
-      ? `${record.winsA}-${record.winsB}${record.ties ? `-${record.ties}` : ""}`
-      : `${record.winsB}-${record.winsA}${record.ties ? `-${record.ties}` : ""}`;
-  };
+
 
   return (
     <>
-      <header className="home-hero">
-        <div className="history-accent">
-          <h1>Chudgate 2026</h1>
-        </div>
-        <DraftCountdown />
+      <header className="history-accent">
+        <h1>Chudgate 2026</h1>
       </header>
-
-      <section className="grid cols-3">
+      <div dangerouslySetInnerHTML={{ __html: playoffBrackets(upcomingSeason, managerLabel) }} />
+      <section className="grid home-summary">
         <div className="card spotlight-card">
           <div className="stacked-spotlight">
             <div>
@@ -101,14 +85,7 @@ export default function HomePage() {
           </div>
         </div>
 
-        <div className="card">
-          <span className="tag green">2026</span>
-          <h2>Rule Changes</h2>
-          <ul className="rule-list">
-            <li>FAAB bidding for waivers</li>
-            <li>Bench spot -1</li>
-          </ul>
-        </div>
+
 
         <div className="card">
           <span className={recapIsProjected ? "tag gold" : "tag green"}>{recapWeek ? `Week ${recapWeek}${recapIsProjected ? " projected" : ""}` : "2026"}</span>
@@ -157,34 +134,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="section card">
-        <div className="row-between">
-          <h2>Week {currentWeek} Schedule</h2>
-          <Link className="text-button" href="/current-season">Current season</Link>
-        </div>
-        <div className="schedule-list">
-          {weeklyMatchups.map((matchup) => {
-            const home = matchup.homeTeamId ? teamById.get(matchup.homeTeamId) : undefined;
-            const away = matchup.awayTeamId ? teamById.get(matchup.awayTeamId) : undefined;
-            return (
-              <div className="schedule-matchup" key={matchup.id}>
-                <div>
-                  <strong>{home?.teamName ?? "Home Team"}</strong>
-                  <span>{home ? managerById.get(home.managerId)?.displayName ?? "Owner unavailable" : "Owner unavailable"}</span>
-                </div>
-                <div className="matchup-score">
-                  <b>{formatPoints(matchup.homeScore ?? 0)} - {formatPoints(matchup.awayScore ?? 0)}</b>
-                  <span>Rivalry: {rivalryRecord(home?.managerId, away?.managerId)}</span>
-                </div>
-                <div>
-                  <strong>{away?.teamName ?? "Away Team"}</strong>
-                  <span>{away ? managerById.get(away.managerId)?.displayName ?? "Owner unavailable" : "Owner unavailable"}</span>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      </section>
+
 
       <section className="section grid cols-2">
         <Link className="card link-card" href="/history">

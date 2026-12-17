@@ -19,7 +19,7 @@ type ManagerTableRow = {
   placements: PlacementPoint[];
 };
 
-type SortKey = "winPct" | "seasons" | "wins" | "championships" | "topThreeFinishes" | "playoffAppearances" | "playoffWins" | "averageFinish" | "pointsFor";
+type SortKey = "winPct" | "seasons" | "wins" | "championships" | "topThreeFinishes" | "playoffAppearances" | "averageFinish" | "pointsFor";
 type SortDirection = "desc" | "asc";
 
 type ManagersTableProps = {
@@ -33,14 +33,14 @@ const sortLabels: Record<SortKey, string> = {
   championships: "Titles",
   topThreeFinishes: "Top 3 Finishes",
   playoffAppearances: "Playoffs",
-  playoffWins: "Winners Bracket Record",
+
   averageFinish: "Avg Finish",
   pointsFor: "PF"
 };
 
 function sortValue(row: ManagerTableRow, key: SortKey) {
   if (key === "wins") return row.record.wins;
-  if (key === "playoffWins") return row.record.playoffWins;
+
   if (key === "averageFinish") return row.record.averageFinish ?? Number.NEGATIVE_INFINITY;
   return row.record[key];
 }
@@ -81,7 +81,7 @@ export function ManagersTable({ rows }: ManagersTableProps) {
           <th><button className={sortKey === "championships" ? "active" : ""} type="button" onClick={() => updateSort("championships")}>{sortLabel("championships")}</button></th>
           <th><button className={sortKey === "topThreeFinishes" ? "active" : ""} type="button" onClick={() => updateSort("topThreeFinishes")}>{sortLabel("topThreeFinishes")}</button></th>
           <th><button className={sortKey === "playoffAppearances" ? "active" : ""} type="button" onClick={() => updateSort("playoffAppearances")}>{sortLabel("playoffAppearances")}</button></th>
-          <th><button className={sortKey === "playoffWins" ? "active" : ""} type="button" onClick={() => updateSort("playoffWins")}>{sortLabel("playoffWins")}</button></th>
+
           <th><button className={sortKey === "averageFinish" ? "active" : ""} type="button" onClick={() => updateSort("averageFinish")}>{sortLabel("averageFinish")}</button></th>
           <th className="right"><button className={sortKey === "pointsFor" ? "active" : ""} type="button" onClick={() => updateSort("pointsFor")}>{sortLabel("pointsFor")}</button></th>
         </tr>
@@ -110,13 +110,13 @@ export function ManagersTable({ rows }: ManagersTableProps) {
                 <td>{record.championships}</td>
                 <td>{record.topThreeFinishes}</td>
                 <td>{record.playoffAppearances}</td>
-                <td>{record.playoffWins}-{record.playoffLosses}{record.playoffTies ? `-${record.playoffTies}` : ""}</td>
+
                 <td>{record.averageFinish?.toFixed(1) ?? "-"}</td>
                 <td className="right">{formatPoints(record.pointsFor)}</td>
               </tr>
               {isOpen && (
                 <tr className="manager-detail-row">
-                  <td colSpan={11}>
+                  <td colSpan={10}>
                     <div className="manager-summary">
                       <PlacementChart placements={placements} />
                       <div className="draft-favorites">
@@ -132,7 +132,7 @@ export function ManagersTable({ rows }: ManagersTableProps) {
             </Fragment>
           );
         })}
-        {!sortedRows.length && <tr><td colSpan={11}>Add ESPN exports to populate manager profiles.</td></tr>}
+        {!sortedRows.length && <tr><td colSpan={10}>Add ESPN exports to populate manager profiles.</td></tr>}
       </tbody>
     </table>
   );
