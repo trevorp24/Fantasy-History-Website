@@ -1072,5 +1072,11 @@ writeRecords();
 writeRivalries();
 writeDrafts();
 writePlayerLookup();
-writeTrades();
+if (fs.existsSync(path.join(rawDir, "moggate_2026_activity.json")) &&
+    fs.existsSync(path.join(root, "data", "boxscores", "69640845", "2026", "1.json"))) {
+  const { tradeContent } = await import("../scripts/trade-analyzer.mjs");
+  write("trades.html", shell("Chudgate Roster Moves", "trades", tradeContent));
+} else {
+  writeTrades();
+}
 console.log(`Generated ${outDir}`);

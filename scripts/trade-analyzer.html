@@ -1,0 +1,101 @@
+<style>
+main{min-width:0}.awards,.sides{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.awards{grid-template-columns:repeat(3,minmax(0,1fr))}
+.awards article{padding:12px 0;border-top:2px solid var(--gold)}.awards strong, .awards small{display:block;margin-top:5px}
+small,summary{color:var(--muted)}.filters,.dealhead,.line,.tabs{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.dealhead,.line{justify-content:space-between}
+.filters>*{padding:10px;background:var(--panel);color:inherit;border:1px solid var(--line);border-radius:6px;max-width:100%}
+.tabs{margin:18px 0;border-bottom:1px solid var(--line)}.tabs button,.tabs a{background:none;border:0;color:var(--muted);padding:12px 6px;font:inherit;font-weight:bold;cursor:pointer;text-decoration:none}.tabs .on{color:var(--green);box-shadow:inset 0 -3px var(--green)}
+.sides section{padding:14px;background:var(--bg);border-radius:6px}.sides{margin:14px 0}.line{padding:9px 0;border-bottom:1px solid var(--line)}.line small{display:block;margin-top:4px}.total{font-size:24px}.lead{color:var(--green)}summary{cursor:pointer;font-size:14px}.scroll{overflow:auto}th button:after{display:none}#results{font-variant-numeric:tabular-nums}.note{font-size:14px;color:var(--muted);line-height:1.5}
+@media(max-width:900px){.sides{grid-template-columns:1fr}.awards{grid-template-columns:1fr 1fr}}
+</style>
+<header class="history-accent"><h1>Roster Moves</h1></header>
+<span class="tag gold" id="status"></span>
+<div class="tabs"><button class="on" id="cards">Trades</button><button id="leaders">Trade Leaderboard</button><button id="adds">Add/Drop</button><button id="faab">FAAB Leaderboard</button></div>
+<p class="note" id="note"></p>
+<details><summary>How points and spending are counted</summary><p class="note">Only ESPN starters count toward totals. Bench and IR scores appear in parentheses. Trades and pickups include the acquisition week when rostered. Both stop before the exit week. Combined weeks use ESPN season totals. Incomplete trades are excluded from net points and scoring awards. FAAB spent totals all recorded winning bids, including pickups without scores. Managers can spend more than the $100 starting budget after trades.</p></details>
+<div id="analysis">
+<div class="awards" id="awards"></div>
+<div class="filters"><select aria-label="Manager" id="owner"><option value="">All managers</option></select><input id="search" type="search" placeholder="Search players" aria-label="Search players"><select aria-label="Order" id="order"><option>Newest first</option><option>Oldest first</option><option>Largest margin</option><option>Smallest margin</option></select><select id="kind" aria-label="Move type"><option value="">All moves</option><option>Waiver</option><option>Free agent</option><option>Drop</option><option>Scored pickups</option></select></div>
+<div id="results"></div>
+</div>
+<script>
+(()=>{
+const {trades,board,last,pickups,waiverBoard}=DATA_HERE;
+const $=id=>document.getElementById(id),fmt=n=>(n/100).toFixed(2);
+const safe=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+$('status').textContent='2026 · Through Week '+last;
+const best=(list,key)=>list.reduce((a,b)=>a[key]>=b[key]?a:b);
+const rated=trades.filter(t=>t.weeks.length&&!t.missing.length),wide=best(rated,'gap'),close=[...rated].sort((a,b)=>a.gap-b.gap)[0],big=best(trades,'size'),busy=best(board,'deals'),net=best(board,'net');
+const star=best(rated.flatMap(t=>t.sides.flatMap(s=>s.items.filter(p=>p.count).map(p=>({...p,owner:s.name})))),'points');
+$('awards').innerHTML=[
+['Largest lead',wide.sides[0].name,wide.date+' · +'+fmt(wide.gap)],
+['Closest deal',close.date,fmt(close.gap)+' pts apart'],
+['Top acquisition',star.name,star.owner+' · '+fmt(star.points)+' pts'],
+['Blockbuster',big.date,big.size+' players'],
+['Most trades',board.filter(r=>r.deals===busy.deals).map(r=>r.name).join(', '),busy.deals+' deals'],
+['Best net return',net.name,'+'+fmt(net.net)+' pts']
+].map(([title,name,note])=>'<article><small>'+title+'</small><strong>'+safe(name)+'</strong><small>'+safe(note)+'</small></article>').join('');
+for(const name of board.map(r=>r.name).sort())$('owner').add(new Option(name,name));
+const tradeAwards=$('awards').innerHTML;
+const signed=n=>n===null?'N/A':(n>0?'+':'')+fmt(n);
+const scored=pickups.filter(p=>p.points!==null);
+const top=best(scored,'points'),bid=best(pickups.filter(p=>p.bid!==null),'bid'),leader=best(waiverBoard,'points');
+const pickupAwards=[['Top pickup',top.sides[0].items[0].name,top.name+' · '+fmt(top.points)+' pts'],['Largest bid',bid.sides[0].items[0].name,bid.name+' · $'+bid.bid],['Most pickup points',leader.name,fmt(leader.points)+' pts']].map(([label,name,info])=>'<article><small>'+label+'</small><strong>'+safe(name)+'</strong><small>'+safe(info)+'</small></article>').join('');
+const splitPoints=(points,bench)=>fmt(points)+' <small style="display:inline" title="Bench and IR points">('+fmt(bench)+')</small>';
+const weekly=log=>log.map(([w,v,derived,active])=>'W'+w+': '+(v===null?'Missing':(active?fmt(v):'('+fmt(v)+')')+(derived?'*':''))).join(' · ');
+function pickupCard(t){
+ const added=t.sides[0].items[0],drops=t.sides[1].items.map(p=>safe(p.name)).join(', ');
+ const caption=t.date+' · '+safe(t.name)+' · '+t.kind+(t.bid!==null?' · $'+t.bid+' FAAB':'');
+ const total=t.points!==null?splitPoints(t.points,t.bench):t.missing.length?'Scores unavailable':t.ended?'No scored weeks':'Pending';
+ return '<article class="card"><small>'+caption+'</small>'+
+ (added?'<div class="line"><strong>'+safe(added.name)+'</strong><b class="total lead">'+total+'</b></div>'+
+ '<details><summary>'+t.starts+' starts · '+t.weeks.length+' weeks · '+t.missing.length+' missing · '+(t.ended?'Left '+t.ended:'Still rostered')+'</summary><p>'+weekly(t.log)+'</p></details>':'')+
+ (drops?'<small>Dropped: '+drops+'</small>':'')+'</article>';
+}
+function card(t){
+ if(t.kind)return pickupCard(t);
+ const sides=t.sides.map((s,i)=>{
+ const title=safe(s.name)+' received';
+ const net='<b>Net '+signed(t.weeks.length&&!t.missing.length?(i?-t.gap:t.gap):null)+'</b>';
+ const items=s.items.map(p=>'<div class="line"><div>'+safe(p.name)+'<small>'+p.starts+' starts · '+p.count+' weeks'+(p.end<=last?' · Left W'+p.end:'')+'</small></div><b>'+(p.count?splitPoints(p.points,p.bench):'N/A')+'</b></div>').join('');
+ return '<section><div class="dealhead"><strong>'+title+'</strong>'+net+'</div>'+(items||'<small>None</small>')+
+ (s.items.length&&t.weeks.length?'<div class="dealhead"><small>Starter (bench)</small><b class="total">'+splitPoints(s.total,s.bench)+'</b></div>':'')+'</section>';
+ }).join('');
+ const caption=t.size+' players';
+ const title=t.missing.length?'Partial scores':t.weeks.length?safe(t.sides[0].name)+' · Net '+signed(t.gap):'Pending';
+ return '<article class="card"><div class="dealhead"><b>'+t.date+' · '+caption+'</b><strong class="lead" style="'+(t.gap<0?'color:var(--red)':'')+'">'+title+'</strong></div><div class="sides">'+sides+'</div><details><summary>'+t.weeks.length+' weeks · Weekly breakdown</summary>'+t.sides.flatMap(s=>s.items).map(p=>'<p><b>'+safe(p.name)+'</b><br>'+weekly(p.log)+'</p>').join('')+'<small>* Derived from ESPN season totals</small></details></article>';
+}
+let tab='cards',key='net',dir=-1,limit=20;
+function render(){
+ const adds=tab==='adds'||tab==='faab',table=tab==='leaders'||tab==='faab';
+ $('note').textContent=adds?scored.length+' of '+pickups.filter(p=>p.kind!=='Drop').length+' pickups have recorded points. Starter points (bench points).':'Starter points (bench points). Net uses starters only. Only complete trades count toward net totals.';
+ $('awards').innerHTML=adds?pickupAwards:tradeAwards;
+ $('search').hidden=$('order').hidden=table;
+ $('kind').hidden=tab!=='adds';
+ $('order').options[2].textContent=adds?'Highest points':'Largest margin';
+ $('order').options[3].textContent=adds?'Lowest points':'Smallest margin';
+ const name=$('owner').value;
+ if(table){
+ const headers=adds?{name:'Manager',claims:'Waivers',free:'Free agents',spent:'FAAB spent',played:'Scored pickups',points:'Starter (bench)'}:{name:'Manager',deals:'Trades',played:'Scored',net:'Net points'};
+ const rows=(adds?waiverBoard:board).filter(r=>!name||r.name===name).sort((a,b)=>(key==='net'||key==='points'?Number(!a.played)-Number(!b.played):0)||dir*(key==='name'?a.name.localeCompare(b.name):a[key]-b[key]));
+ $('results').innerHTML='<div class="scroll"><table><thead><tr>'+Object.entries(headers).map(([k,v])=>'<th><button data-key="'+k+'">'+v+(key===k?dir===1?' ↑':' ↓':'')+'</button></th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+Object.keys(headers).map(k=>'<td>'+(k==='name'?safe(r.name):k==='net'?signed(r.played?r.net:null):k==='points'?(r.played?splitPoints(r.points,r.bench):'N/A'):k==='spent'?'$'+r.spent:r[k])+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+ return;
+ }
+ const q=$('search').value.trim().toLowerCase(),kind=$('kind').value;
+ const list=(adds?pickups:trades).filter(t=>(!name||t.name===name||t.sides.some(s=>s.name===name))&&(!adds||!kind||(kind==='Scored pickups'?t.points!==null:t.kind===kind))&&t.sides.some(s=>s.items.some(p=>p.name.toLowerCase().includes(q))));
+ const n=$('order').selectedIndex;
+ if(n===1)list.reverse();
+ const metric=adds?'points':'gap';
+ if(n>1)list.sort((a,b)=>Number(a[metric]===null)-Number(b[metric]===null)||(n===2?-1:1)*(a[metric]-b[metric]));
+ $('results').innerHTML=list.slice(0,limit).map(card).join('')+(list.length>limit?'<button id="more" class="text-button">Show more ('+(list.length-limit)+' remaining)</button>':'')||'<p>No matching moves.</p>';
+}
+$('results').onclick=e=>{if(e.target.id==='more'){limit+=20;render();return}const k=e.target.dataset.key;if(k){dir=key===k?-dir:-1;key=k;render()}};
+for(const id of ['owner','search','order','kind'])$(id).oninput=()=>{limit=20;render()};
+const tabs=['cards','leaders','adds','faab'];
+for(const id of tabs)$(id).onclick=()=>{
+ tab=id;key=id==='faab'?'points':'net';dir=-1;limit=20;$('search').value='';$('kind').value='';
+ for(const t of tabs)$(t).classList.toggle('on',t===id);
+ render();
+};
+render();
+})();
+</script>
