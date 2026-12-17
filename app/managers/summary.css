@@ -1,0 +1,9 @@
+.manager-years { white-space: nowrap; }
+.manager-honor { display: block; font-size: 12px; margin-top: 4px; white-space: nowrap; }
+.manager-summary { display: grid; grid-template-columns: minmax(0, 2fr) minmax(240px, 1fr); align-items: center; gap: 24px; text-align: left; }
+.draft-favorites { display: grid; gap: 9px; padding: 12px; }
+.draft-favorites h3 { margin: 0; font-size: 15px; }
+.draft-favorites small { display: block; color: var(--muted); margin-top: 3px; }
+@media (max-width: 900px) {
+  .manager-summary { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+}

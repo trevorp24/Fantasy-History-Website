@@ -13,6 +13,8 @@ type PlacementPoint = {
 type ManagerTableRow = {
   record: CareerRecord;
   activeYears: string;
+  honors: string[];
+  favorites: { name: string; years: number[] }[];
   isActive: boolean;
   placements: PlacementPoint[];
 };
@@ -85,7 +87,7 @@ export function ManagersTable({ rows }: ManagersTableProps) {
         </tr>
       </thead>
       <tbody>
-        {sortedRows.map(({ record, activeYears, isActive, placements }) => {
+        {sortedRows.map(({ record, activeYears, honors, favorites, isActive, placements }) => {
           const isOpen = openManagerId === record.manager.id;
           return (
             <Fragment key={record.manager.id}>
@@ -101,7 +103,7 @@ export function ManagersTable({ rows }: ManagersTableProps) {
                     {record.manager.displayName}
                   </button>
                 </td>
-                <td><span className={`tag ${isActive ? "green" : "red"}`}>{activeYears}</span></td>
+                <td><span className={`tag manager-years ${isActive ? "green" : "red"}`}>{activeYears}</span>{honors.map(label => <span className="manager-honor" key={label}>{label}</span>)}</td>
                 <td>{record.seasons}</td>
                 <td>{record.wins}-{record.losses}{record.ties ? `-${record.ties}` : ""}</td>
                 <td>{formatPct(record.winPct)}</td>
@@ -115,7 +117,15 @@ export function ManagersTable({ rows }: ManagersTableProps) {
               {isOpen && (
                 <tr className="manager-detail-row">
                   <td colSpan={11}>
-                    <PlacementChart placements={placements} />
+                    <div className="manager-summary">
+                      <PlacementChart placements={placements} />
+                      <div className="draft-favorites">
+                        <h3>Most Drafted</h3>
+                        {favorites.length ? favorites.map(p => (
+                          <div key={p.name}><strong>{p.name}</strong> · {p.years.length} times<small>{p.years.join(", ")}</small></div>
+                        )) : <small>No repeat picks yet</small>}
+                      </div>
+                    </div>
                   </td>
                 </tr>
               )}
