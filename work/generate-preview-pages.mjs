@@ -4,6 +4,7 @@ import { managerSummary } from "../lib/stats/manager-summary.mjs";
 import path from "node:path";
 import { scheduleWeek } from "../lib/stats/schedule-week.mjs";
 
+import { mobileLayout, copyMobileAssets } from '../scripts/mobile-layout.mjs';
 const root = process.cwd();
 const rawDir = path.join(root, "data", "raw");
 const recapDir = path.join(root, "data", "draft-recaps");
@@ -487,7 +488,7 @@ function themeScript() {
 
 function write(file, html) {
   fs.mkdirSync(outDir, { recursive: true });
-  fs.writeFileSync(path.join(outDir, file), html);
+  fs.writeFileSync(path.join(outDir, file), mobileLayout(file, html));
 }
 
 function scriptPicker(defaultSort = "") {
@@ -1079,4 +1080,5 @@ if (fs.existsSync(path.join(rawDir, "moggate_2026_activity.json")) &&
 } else {
   writeTrades();
 }
+copyMobileAssets(outDir);
 console.log(`Generated ${outDir}`);
